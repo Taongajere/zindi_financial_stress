@@ -1,5 +1,6 @@
 from pathlib import Path
 import pandas as pd
+from src.features import add_features
 
 RAW_DIR = Path(__file__).resolve().parents[1] / 'data' / 'raw'
 TARGET = 'liquidity_stress_next_30d'
@@ -12,6 +13,8 @@ def load_data():
     y = train[TARGET]
     x = train.drop(columns=[TARGET, 'ID'])
     x_test = test.drop(columns = 'ID')
+    x = add_features(x)
+    x_test = add_features(x_test)
 
     #find the text columns
     cat_cols = x.select_dtypes(include='object').columns.tolist()
